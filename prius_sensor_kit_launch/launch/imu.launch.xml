@@ -3,7 +3,7 @@
 
   <!-- INS Sensor Driver -->
   <include file="$(find-pkg-share oxts)/launch/run.py">
-    <arg name="unit_ip" value="192.168.2.50"/>
+    <arg name="unit_ip" value="195.0.0.10"/>
     <arg name="topic_prefix" value="oxts"/>
     <!-- <arg name="frame_id" value="imu_link"/> -->
     <arg name="frame_id" value="oxts_imu"/>
