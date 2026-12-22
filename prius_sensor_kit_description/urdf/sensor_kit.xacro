@@ -52,17 +52,30 @@
       yaw="${calibration['sensor_kit_base_link']['gnss_link']['yaw']}"
       fps="100"
     />  
+    <!-- OxTS body frame, placed relative to the lidar (see sensor_kit_calibration.yaml) -->
     <xacro:OxTS
-      parent="sensor_kit_base_link"
+      parent="os_sensor"
+      name="oxts"
+      namespace=""
+      fps="100"
+      x="${calibration['os_sensor']['oxts_link']['x']}"
+      y="${calibration['os_sensor']['oxts_link']['y']}"
+      z="${calibration['os_sensor']['oxts_link']['z']}"
+      roll="${calibration['os_sensor']['oxts_link']['roll']}"
+      pitch="${calibration['os_sensor']['oxts_link']['pitch']}"
+      yaw="${calibration['os_sensor']['oxts_link']['yaw']}"
+    />
+    <xacro:OxTS
+      parent="oxts_link"
       name="imu"
       namespace="" 
       fps="100"
-      x="${calibration['sensor_kit_base_link']['imu_link']['x']}"
-      y="${calibration['sensor_kit_base_link']['imu_link']['y']}"
-      z="${calibration['sensor_kit_base_link']['imu_link']['z']}"
-      roll="${calibration['sensor_kit_base_link']['imu_link']['roll']}"
-      pitch="${calibration['sensor_kit_base_link']['imu_link']['pitch']}"
-      yaw="${calibration['sensor_kit_base_link']['imu_link']['yaw']}"  
+      x="${calibration['oxts_link']['imu_link']['x']}"
+      y="${calibration['oxts_link']['imu_link']['y']}"
+      z="${calibration['oxts_link']['imu_link']['z']}"
+      roll="${calibration['oxts_link']['imu_link']['roll']}"
+      pitch="${calibration['oxts_link']['imu_link']['pitch']}"
+      yaw="${calibration['oxts_link']['imu_link']['yaw']}"  
     /> 
 
     <!-- Right Camera -->    

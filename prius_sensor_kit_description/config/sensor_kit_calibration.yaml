@@ -6,13 +6,6 @@ sensor_kit_base_link:
     roll: 0.0
     pitch: 0.0
     yaw: 0.0
-  imu_link: # INS-IMU
-    x: 0.0
-    y: 0.0
-    z: 0.0
-    roll: 0.0
-    pitch: 0.0
-    yaw: 0.0
   gnss_link: #IMU
     x: 0.0
     y: 0.0
@@ -126,3 +119,26 @@ sensor_kit_base_link:
     yaw:  -0.5082048028497734
   
 
+
+# OxTS (oxts_link: the OxTS body frame, x forward, y right, z down), placed relative to the lidar.
+# Measured extrinsic, oxts_link -> os_sensor:
+#   translation_m: [0.985, -0.040, -0.645]
+#   quaternion_xyzw: [0.9999999999991198, 0.0, 0.0, 1.3267948966775328e-06]  (roll 3.14159)
+# os_sensor already has a parent in the TF tree, so the inverse is stored: os_sensor -> oxts_link.
+os_sensor:
+  oxts_link:
+    x: -0.985
+    y: -0.03999829
+    z: -0.64500011
+    roll: -3.14159
+    pitch: 0.0
+    yaw: 0.0
+
+oxts_link:
+  imu_link: # INS-IMU: the driver publishes the OxTS IMU data in imu_link, same frame as oxts_link
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    roll: 0.0
+    pitch: 0.0
+    yaw: 0.0
